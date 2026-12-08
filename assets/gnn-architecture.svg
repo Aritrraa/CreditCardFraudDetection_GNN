@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="250" viewBox="0 0 960 250" role="img" aria-label="Two-Layer GCN Credit Card Fraud Detection Pipeline">
+  <defs>
+    <linearGradient id="gnnBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B12"/>
+      <stop offset="100%" stop-color="#0D1525"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="248" rx="12" fill="url(#gnnBg)" stroke="#1E293B" stroke-width="1.2"/>
+  <text x="28" y="34" fill="#E2E8F0" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" letter-spacing="1">IMPLEMENTED NOTEBOOK PIPELINE (GNN.ipynb — TWO-LAYER GCNConv)</text>
+  <text x="932" y="34" text-anchor="end" fill="#38BDF8" font-family="ui-monospace,Consolas,monospace" font-size="11">100,001 NODES · 500,005 k-NN EDGES (k=5)</text>
+
+  <!-- Row 1 boxes -->
+  <rect x="28" y="56" width="204" height="72" rx="8" fill="#0F172A" stroke="#1E3A5F" stroke-width="1.2"/>
+  <text x="42" y="79" fill="#38BDF8" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700">1. DATASET</text>
+  <text x="42" y="99" fill="#F8FAFC" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600">Book2.csv (100,001 x 31)</text>
+  <text x="42" y="116" fill="#94A3B8" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="11">V1–V28, Amount (29 features)</text>
+
+  <line x1="232" y1="92" x2="258" y2="92" stroke="#38BDF8" stroke-width="1.6"/>
+  <polygon points="258,92 251,88 251,96" fill="#38BDF8"/>
+
+  <rect x="258" y="56" width="204" height="72" rx="8" fill="#0F172A" stroke="#1E3A5F" stroke-width="1.2"/>
+  <text x="272" y="79" fill="#38BDF8" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700">2. PREPROCESSING</text>
+  <text x="272" y="99" fill="#F8FAFC" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600">StandardScaler (All Rows)</text>
+  <text x="272" y="116" fill="#94A3B8" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="11">Fit pre-split on X (100k x 29)</text>
+
+  <line x1="462" y1="92" x2="488" y2="92" stroke="#38BDF8" stroke-width="1.6"/>
+  <polygon points="488,92 481,88 481,96" fill="#38BDF8"/>
+
+  <rect x="488" y="56" width="212" height="72" rx="8" fill="#0F172A" stroke="#1E3A5F" stroke-width="1.2"/>
+  <text x="502" y="79" fill="#38BDF8" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700">3. k-NN GRAPH</text>
+  <text x="502" y="99" fill="#F8FAFC" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600">kneighbors_graph (k=5)</text>
+  <text x="502" y="116" fill="#94A3B8" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="11">Feature-space 500,005 edges</text>
+
+  <line x1="700" y1="92" x2="726" y2="92" stroke="#38BDF8" stroke-width="1.6"/>
+  <polygon points="726,92 719,88 719,96" fill="#38BDF8"/>
+
+  <rect x="726" y="56" width="206" height="72" rx="8" fill="#0F172A" stroke="#1E3A5F" stroke-width="1.2"/>
+  <text x="740" y="79" fill="#38BDF8" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700">4. MASK SPLIT (80/20)</text>
+  <text x="740" y="99" fill="#F8FAFC" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600">Stratified Index Masks</text>
+  <text x="740" y="116" fill="#94A3B8" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="11">80,000 Train / 20,001 Test</text>
+
+  <!-- Connector down -->
+  <path d="M 829 128 L 829 144 L 130 144 L 130 156" fill="none" stroke="#1E3A5F" stroke-width="1.5"/>
+  <polygon points="130,156 126,149 134,149" fill="#38BDF8"/>
+
+  <!-- Row 2 boxes -->
+  <rect x="28" y="156" width="286" height="72" rx="8" fill="#0F172A" stroke="#0EA5E9" stroke-width="1.2"/>
+  <text x="42" y="179" fill="#38BDF8" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700">5. TWO-LAYER GCN (NOT GAT)</text>
+  <text x="42" y="199" fill="#F8FAFC" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600">GCNConv(29, 16) -&gt; ReLU -&gt; GCNConv(16, 2)</text>
+  <text x="42" y="216" fill="#94A3B8" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="11">log_softmax output · 50 epochs · Adam(lr=0.01)</text>
+
+  <line x1="314" y1="192" x2="342" y2="192" stroke="#38BDF8" stroke-width="1.6"/>
+  <polygon points="342,192 335,188 335,196" fill="#38BDF8"/>
+
+  <rect x="342" y="156" width="278" height="72" rx="8" fill="#0F172A" stroke="#1E3A5F" stroke-width="1.2"/>
+  <text x="356" y="179" fill="#38BDF8" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700">6. TRANSDUCTIVE TRAINING</text>
+  <text x="356" y="199" fill="#F8FAFC" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600">CrossEntropyLoss on train_mask</text>
+  <text x="356" y="216" fill="#94A3B8" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="11">No class weights · Epoch 50 loss: 0.0083 / 0.0074</text>
+
+  <line x1="620" y1="192" x2="648" y2="192" stroke="#38BDF8" stroke-width="1.6"/>
+  <polygon points="648,192 641,188 641,196" fill="#38BDF8"/>
+
+  <rect x="648" y="156" width="284" height="72" rx="8" fill="#0F172A" stroke="#F59E0B" stroke-width="1.1"/>
+  <text x="662" y="179" fill="#FBBF24" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700">7. SAVED EVALUATION FINDINGS</text>
+  <text x="662" y="199" fill="#F8FAFC" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600">AUC-ROC: 0.9063 · Recall: 0.0000</text>
+  <text x="662" y="216" fill="#94A3B8" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="11">Majority-class collapse (F1: 0.0000) on full data</text>
+</svg>
